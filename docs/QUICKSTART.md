@@ -108,6 +108,8 @@ PY
 
 命中率不保证固定值。
 
+首次使用后台评分、不确定如何选择场景、观察任务状态或解释成绩时，见[后台实验入门](BACKGROUND_FIRST_RUN.md)。
+
 新实验使用新输出目录；恢复和评分解读见 [实验指南](EXPERIMENTS.md)。停止前用 `./sim.sh jobs list` 确认任务完成，再在终端 A 按 Ctrl+C。
 
 如果出现 `Inspect retained attempts` 或任务状态为 `paused`，先用 `./sim.sh jobs status job_实际ID` 和 `./sim.sh jobs logs job_实际ID --tail 100` 查看失败原因。suite `--resume` 只连接已有任务，不解除暂停，也不会采用修改后的源码或配置。保持原冻结输入恢复时，先修复外部故障，再执行 `./sim.sh jobs resume job_实际ID`；源码或配置修复后应改用新的 `--output`，不加 `--resume`，保留旧记录。
